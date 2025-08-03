@@ -67,10 +67,13 @@ def test_volunteer_endpoints():
     """Test volunteer form submission and retrieval"""
     print_test_header("Volunteer Endpoints")
     
+    # Generate unique email for this test run
+    timestamp = int(time.time())
+    
     # Test data
     valid_volunteer = {
         "name": "Priya Sharma",
-        "email": "priya.sharma@example.com",
+        "email": f"priya.sharma.{timestamp}@example.com",
         "phone": "+91-9876543210",
         "age": 25,
         "address": "123 Gandhi Nagar, Delhi",
@@ -82,7 +85,7 @@ def test_volunteer_endpoints():
     
     duplicate_volunteer = {
         "name": "Rahul Kumar",
-        "email": "priya.sharma@example.com",  # Same email as above
+        "email": f"priya.sharma.{timestamp}@example.com",  # Same email as above
         "phone": "+91-9876543211",
         "age": 28,
         "address": "456 Nehru Place, Delhi",
