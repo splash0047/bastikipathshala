@@ -125,7 +125,7 @@ async def submit_contact_form(contact: ContactForm):
 async def get_stats():
     try:
         volunteer_count = await db.volunteers.count_documents({})
-        donations = await db.donations.find().to_list(length=None)
+        donations = await db.donations.find({}, {"_id": 0}).to_list(length=None)
         donation_count = len(donations)
         total_amount = sum(d.get("amount", 0) for d in donations)
         contact_count = await db.contacts.count_documents({})
