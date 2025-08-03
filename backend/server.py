@@ -79,6 +79,8 @@ async def submit_volunteer_form(volunteer: VolunteerForm):
         
         result = await db.volunteers.insert_one(volunteer.dict())
         return {"message": "Volunteer application submitted successfully", "id": volunteer.id}
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
