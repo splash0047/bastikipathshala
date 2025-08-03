@@ -104,7 +104,7 @@ async def submit_donation_form(donation: DonationForm):
 @app.get("/api/donations")
 async def get_donations():
     try:
-        donations = await db.donations.find().to_list(length=None)
+        donations = await db.donations.find({}, {"_id": 0}).to_list(length=None)
         total_amount = sum(d.get("amount", 0) for d in donations)
         return {"donations": donations, "count": len(donations), "total_amount": total_amount}
     except Exception as e:
