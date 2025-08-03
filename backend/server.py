@@ -85,7 +85,7 @@ async def submit_volunteer_form(volunteer: VolunteerForm):
 @app.get("/api/volunteers")
 async def get_volunteers():
     try:
-        volunteers = await db.volunteers.find().to_list(length=None)
+        volunteers = await db.volunteers.find({}, {"_id": 0}).to_list(length=None)
         return {"volunteers": volunteers, "count": len(volunteers)}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
